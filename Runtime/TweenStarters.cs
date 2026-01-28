@@ -804,6 +804,26 @@ namespace VG
                 return manager.startTweenInternal(container, newInfo);
             }
 
+            // CCBB EXCLUSIVE :)
+            public static Tween CameraRotateRadius(CameraController camController, float start, float end, float duration, EasingStyle style = EasingStyle.Linear, EasingDirection direction = EasingDirection.Out, float reverseDuration = -1, float startValue = 0, int repeatCount = 0)
+            {
+                TweeningManager manager = TweeningManager.instance;
+                TweenInfo newInfo = new TweenInfo()
+                {
+                    duration = duration,
+                    startValue = new ValueContainer(start),
+                    endValue = new ValueContainer(end),
+                    direction = direction,
+                    easeStyle = style,
+                    reverses = reverseDuration >= 0,
+                    reverseDuration = reverseDuration,
+                    repeatCount = repeatCount,
+                    updater = manager.CameraRotateRadius
+                };
+
+                return manager.startTweenInternal(camController, newInfo);
+            }
+
             /// <summary>
             /// Shakes the passed game object based on the settings provided.
             /// </summary>

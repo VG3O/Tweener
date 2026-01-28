@@ -127,6 +127,13 @@ namespace VG
                 CanvasGroup group = obj._object as CanvasGroup;
                 group.alpha = Mathf.LerpUnclamped(obj.start._number, obj.end._number, interpolationFactor);
             }
+
+            // CCBB EXCLUSIVE :)
+            internal void CameraRotateRadius(TweenObject obj, float interpolationFactor)
+            {
+                CameraController cam = obj._object as CameraController;
+                cam.CurrCameraRotateRadius = Mathf.LerpUnclamped(obj.start._number, obj.end._number, interpolationFactor);
+            }
         }
     }
 }
